@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartPay – Sign In &amp; Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --navy-950: #070d1e;
+      --navy-900: #0b152d;
+      --bg-app: #f4f7fc;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--navy-950);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; transition: all 0.2s; }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      padding: 0.85rem 1.4rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      width: 100%;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45); }
+    .card {
+      background: #0f172a;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+      width: 100%;
+      max-width: 460px;
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.45rem; }
+    .form-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #1e293b;
+      color: #fff;
+    }
+    .form-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
+    #toast {
+      position: fixed; top: 1.5rem; right: 1.5rem; z-index: 9999;
+      background: #fff; border-radius: 12px; padding: 1rem 1.5rem;
+      box-shadow: 0 15px 35px -5px rgba(0,0,0,0.25); font-weight: 700; font-size: 0.9rem;
+      display: none; align-items: center; gap: 0.65rem; border-left: 4px solid #10b981; color: #065f46;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast"></div>
+
+  <!-- LOGIN CARD -->
+  <div id="login-card" class="card">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div style="width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #2563eb, #38bdf8); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.4rem; margin-bottom: 0.85rem; box-shadow: 0 4px 16px rgba(37,99,235,0.4);">
+        SP
+      </div>
+      <h1 style="font-size: 1.65rem; font-weight: 800; color: #fff; margin-bottom: 0.25rem;">Sign In to SmartPay</h1>
+      <p style="font-size: 0.85rem; color: #94a3b8;">Enter your credentials to access your digital wallet</p>
+    </div>
+
+    <!-- One Click Demo Fill Section -->
+    <div style="margin-bottom: 1.5rem; padding: 0.85rem; border-radius: 12px; background: rgba(37, 99, 235, 0.12); border: 1px solid rgba(59, 130, 246, 0.25);">
+      <div style="font-size: 0.725rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+        ⚡ Instant 1-Click Demo Login
+      </div>
+      <div style="display: flex; gap: 0.4rem;">
+        <button type="button" onclick="fillAndLogin('alex.turner@smartpay.com', 'Password@123')" style="flex: 1; padding: 0.5rem 0.35rem; border-radius: 8px; font-size: 0.75rem; font-weight: 700; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.05);">
+          Alex ($2,450)
+        </button>
+        <button type="button" onclick="fillAndLogin('sarah.jenkins@smartpay.com', 'Password@123')" style="flex: 1; padding: 0.5rem 0.35rem; border-radius: 8px; font-size: 0.75rem; font-weight: 700; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.05);">
+          Sarah ($1,280)
+        </button>
+        <button type="button" onclick="fillAndLogin('admin@smartpay.com', 'Admin@123')" style="flex: 1; padding: 0.5rem 0.35rem; border-radius: 8px; font-size: 0.75rem; font-weight: 700; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.05);">
+          Admin ($10k)
+        </button>
+      </div>
+    </div>
+
+    <form onsubmit="handleLoginSubmit(event)">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input id="login-email" type="email" class="form-input" value="alex.turner@smartpay.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input id="login-password" type="password" class="form-input" value="Password@123" required />
+      </div>
+      <button type="submit" class="btn-primary" style="margin-top: 0.5rem;">
+        Sign In to Wallet
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: #94a3b8;">
+      Don't have a wallet? <a href="javascript:showRegister()" style="color: #38bdf8; font-weight: 700; text-decoration: none;">Open one free</a>
+    </div>
+  </div>
+
+  <!-- REGISTER CARD -->
+  <div id="register-card" class="card" style="display: none;">
+    <div style="text-align: center; margin-bottom: 1.75rem;">
+      <div style="width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #2563eb, #38bdf8); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.4rem; margin-bottom: 0.75rem;">
+        SP
+      </div>
+      <h1 style="font-size: 1.55rem; font-weight: 800; color: #fff; margin-bottom: 0.25rem;">Create SmartPay Wallet</h1>
+      <p style="font-size: 0.85rem; color: #94a3b8;">Instant wallet activation with $100 promotional bonus</p>
+    </div>
+
+    <form onsubmit="handleRegisterSubmit(event)">
+      <div class="form-group">
+        <label class="form-label">Full Legal Name</label>
+        <input id="reg-name" type="text" class="form-input" placeholder="e.g. John Doe" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input id="reg-email" type="email" class="form-input" placeholder="john@example.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input id="reg-password" type="password" class="form-input" placeholder="At least 6 characters" required />
+      </div>
+      <div style="padding: 0.75rem 0.85rem; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); border-radius: 10px; font-size: 0.75rem; color: #34d399; margin-bottom: 1.25rem;">
+        ✓ A unique Wallet ID (SWP-XXXXX) with a $100 bonus balance will be automatically provisioned upon signup.
+      </div>
+      <button type="submit" class="btn-primary">
+        Open Wallet &amp; Sign Up
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: #94a3b8;">
+      Already have an account? <a href="javascript:showLogin()" style="color: #38bdf8; font-weight: 700; text-decoration: none;">Sign In here</a>
+    </div>
+  </div>
+
+  <script>
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.innerText = (isError ? '✕ ' : '✓ ') + msg;
+      t.style.borderLeftColor = isError ? '#ef4444' : '#10b981';
+      t.style.color = isError ? '#991b1b' : '#065f46';
+      t.style.display = 'flex';
+      setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    function showLogin() {
+      document.getElementById('login-card').style.display = 'block';
+      document.getElementById('register-card').style.display = 'none';
+    }
+
+    function showRegister() {
+      document.getElementById('login-card').style.display = 'none';
+      document.getElementById('register-card').style.display = 'block';
+    }
+
+    function fillAndLogin(email, pass) {
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = pass;
+      showToast('Logging in as ' + email.split('@')[0] + '...');
+      setTimeout(() => {
+        window.location.href = 'smartpay.html';
+      }, 500);
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      showToast('Authentication successful! Opening dashboard...');
+      setTimeout(() => {
+        window.location.href = 'smartpay.html';
+      }, 500);
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      showToast('Wallet provisioned with $100 bonus! Opening dashboard...');
+      setTimeout(() => {
+        window.location.href = 'smartpay.html';
+      }, 600);
+    }
+  </script>
+</body>
+</html>
+

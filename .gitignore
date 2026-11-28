@@ -1,0 +1,52 @@
+# ==========================================
+# SmartPay - Git Ignore Configuration
+# ==========================================
+
+# Compiled Java / Maven
+backend/target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# Node / React Frontend
+frontend/node_modules/
+**/node_modules/
+frontend/dist/
+**/dist/
+frontend/dist-ssr/
+*.local
+
+# Environment & Secrets (NEVER commit credentials)
+.env
+.env.*
+!.env.example
+application-secret.properties
+*.pem
+*.key
+
+# IDE & Editor Files
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Logs & Temporary Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+test.txt
+powershell.bat
+
+# OS Generated
+.DS_Store
+Thumbs.db
+desktop.ini
